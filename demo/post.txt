@@ -1,0 +1,8 @@
+Wang Xizhi wrote 之 20 different ways in the Orchid Pavilion Preface. Compare them in my interactive scroll.
+
+Three.js + WebGPU
+Code by GPT-6.3 Astra in Codex
+Title art by Nano Banana 2
+Narration by Azure AI Speech (Yunjian)
+
+https://gyagp.github.io/ai-lantingjixu/

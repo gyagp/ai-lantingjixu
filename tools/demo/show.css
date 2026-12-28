@@ -1,0 +1,147 @@
+header {
+  height: 94px;
+  padding: 0 54px;
+}
+.brand img {
+  width: 205px;
+}
+.credit {
+  font-size: 18px;
+}
+nav {
+  gap: 31px;
+  font-size: 27px;
+}
+nav button {
+  height: 52px;
+}
+#stage {
+  height: 915px;
+}
+#space {
+  border-block: 1px solid #b19462;
+}
+#guide {
+  display: none;
+}
+#dock {
+  padding: 0 48px 18px;
+}
+.meta {
+  min-height: 91px;
+  margin-bottom: 0;
+}
+#line {
+  font-size: 37px;
+}
+#pinyin {
+  font-size: 19px;
+  margin-bottom: 1px;
+}
+#play {
+  height: 52px;
+}
+#counter,
+#column,
+#zoom,
+time,
+#speed,
+#speed strong {
+  font-size: 21px;
+}
+#speed {
+  gap: 9px;
+}
+#tempo {
+  width: 396px;
+  padding: 22px 26px;
+}
+#tempo button,
+#tempo label,
+#rateOutput {
+  font-size: 24px;
+}
+#studyTools button,
+#back {
+  font-size: 23px;
+  border-radius: 28px;
+  padding: 11px 25px;
+}
+#same {
+  color: #ffeac4;
+}
+#captionBar {
+  position: fixed;
+  inset: auto 0 0;
+  height: 85px;
+  box-sizing: border-box;
+  border-top: 1px solid #9d83574d;
+  background: #0c1b1b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  color: #f9efd8;
+}
+#engCaption {
+  font: 34px Georgia;
+}
+#tech {
+  font: 600 25px 'Segoe UI';
+  color: #eac890;
+  letter-spacing: 0.3px;
+}
+#tech b {
+  color: #c5a77477;
+  padding: 0 14px;
+  font-weight: 400;
+}
+#pointer {
+  width: 36px;
+  height: 40px;
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 3px #17241eba);
+}
+#pulse {
+  position: fixed;
+  z-index: 99;
+  border: 3px solid #ffe3a8;
+  background: #f8c87633;
+  pointer-events: none;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px #46290477;
+}
+#compare {
+  position: fixed;
+  top: 145px;
+  left: 58px;
+  background: #102321f5;
+  padding: 12px;
+  border: 1px solid #f9e3b5;
+  box-shadow: 0 10px 32px #23150555;
+  opacity: 0;
+  color: #fae5bc;
+  border-radius: 5px;
+  font: 24px Georgia;
+  text-align: center;
+}
+#compare canvas {
+  display: block;
+  width: 313px;
+  height: 210px;
+  margin-bottom: 12px;
+}
+#compare span {
+  font: 20px 'Segoe UI';
+  display: block;
+  margin-bottom: 3px;
+  letter-spacing: 1px;
+}
+#same,
+#speed,
+nav button {
+  transition: none !important;
+}

@@ -1,6 +1,6 @@
 # 兰亭集序 · 神龙本
 
-**[在线观卷](https://gyagp.github.io/ai-lantingjixu/)** · [下载离线版](https://raw.githubusercontent.com/gyagp/ai-lantingjixu/main/兰亭集序.html) · [对照两处“畅”的笔顺](./畅字笔顺对照.jpg)
+**[在线观卷](https://gyagp.github.io/ai-lantingjixu/)** · [观看 33.5 秒演示](https://gyagp.github.io/ai-lantingjixu/demo/) · [下载离线版](https://raw.githubusercontent.com/gyagp/ai-lantingjixu/main/兰亭集序.html) · [对照两处“畅”的笔顺](./畅字笔顺对照.jpg)
 
 点击播放，跟随毛笔读完《兰亭集序》的 324 个字。点 **品字** 可慢看一字的提按与转折，点 **赏帖** 可自由放大、旋转完整的神龙本摹卷。
 
@@ -10,11 +10,17 @@
 
 | 创作环节 | 模型或工具 | 用途 |
 | --- | --- | --- |
-| 交互设计与编程 | OpenAI Codex（GPT-6） | 实现毛笔运动、逐笔显墨、镜头控制和朗诵同步，编写测试 |
+| 交互设计与编程 | OpenAI Codex（项目署名 GPT-6.3 Astra） | 实现毛笔运动、逐笔显墨、镜头控制和朗诵同步，编写测试 |
 | 页面题签 | Google Nano Banana 2（`gemini-3.1-flash-image`） | 生成页面左上角的“兰亭集序”四字题签 |
 | 男声朗诵 | Microsoft Azure AI Speech 云健（`zh-CN-YunjianNeural`） | 按句合成人声，设置读音、语气和停顿 |
 
 卷中书法取自唐冯承素摹《兰亭序》神龙本的影像。程序按推演的笔顺逐步显示原图墨迹，Three.js 实时绘制毛笔和卷面。配乐由本地脚本合成。在线观卷和离线播放都使用已备好的素材，无需 API 密钥。
+
+## 功能演示
+
+[演示短片](https://gyagp.github.io/ai-lantingjixu/demo/)从开篇朗诵进入“品字”。第 7 秒开始慢看“暮春之初”的“之”，第 16 秒切换到“山阴之兰亭”的“之”。左上角保留第一处写法，方便比较末笔。第 25 秒进入赏帖，展示缩放与旋转。
+
+演示页收录了[英文帖文](./demo/post.txt)。录制用的英文字幕和对照小图仅出现在短片中。交互版独立运行，无需加载视频。
 
 ## 渲染设置
 
@@ -72,6 +78,12 @@ npm run build
 可用 `python tools/test_ink.py` 检查显墨时间图。该检查使用 NumPy 和 Pillow，逐段采样笔锋下的墨迹，检测交叉处是否留白到下一笔。它还检查两处“畅”的右上部比右下部先显墨。静态摹本无法证明历史笔顺。
 
 用 `python tools/test_voice.py` 检查离线页面的半速朗诵和中途变速。以当前男声录音为例，0.5× 时，324 个字的时长增量中位数为 43 毫秒，321 个字略微延长，其余 3 个保留原音。慢放的主要变化仍是字间停顿。
+
+### 录制演示
+
+安装 Chrome、Python Playwright 和 FFmpeg 后，运行 `python tools/demo/record.py` 从在线页面录制。需要浏览器支持 WebGPU。输出保存在 `work/demo/`，加 `--quick` 只生成抽样截图。录制脚本使用 `tools/demo/opening.mp3` 中的开篇朗诵和 `assets/music.mp3` 中的配乐。
+
+运行 `python tools/demo/validate.py` 检查仓库中的视频、英文帖文和演示页。检查需要 NumPy、Chrome、Python Playwright、FFmpeg 和 FFprobe。
 
 ### 调整单字路径
 
