@@ -1,6 +1,20 @@
 # 兰亭集序 · 神龙本
 
-双击 **兰亭集序.html**，在支持 WebGPU 或 WebGL 2 的浏览器中观看。这个单文件包含 Three.js、摹本、笔迹数据、男声朗诵和配乐，可以离线复制使用。推荐用 Chrome 或 Edge，打开硬件加速。
+**[在线观卷](https://gyagp.github.io/ai-lantingjixu/)** · [下载离线版](https://raw.githubusercontent.com/gyagp/ai-lantingjixu/main/兰亭集序.html) · [对照两处“畅”的笔顺](./畅字笔顺对照.jpg)
+
+点击播放，跟随毛笔读完《兰亭集序》的 324 个字。点 **品字** 可慢看一字的提按与转折，点 **赏帖** 可自由放大、旋转完整的神龙本摹卷。
+
+离线使用时，将 **兰亭集序.html** 保存到本地后双击打开。文件包含 Three.js、摹本、笔迹数据、男声朗诵和配乐。推荐使用开启硬件加速的 Chrome 或 Edge。
+
+## 创作模型与素材来源
+
+| 创作环节 | 模型或工具 | 用途 |
+| --- | --- | --- |
+| 交互设计与编程 | OpenAI Codex（GPT-6） | 实现毛笔运动、逐笔显墨、镜头控制和朗诵同步，编写测试 |
+| 页面题签 | Google Nano Banana 2（`gemini-3.1-flash-image`） | 生成页面左上角的“兰亭集序”四字题签 |
+| 男声朗诵 | Microsoft Azure AI Speech 云健（`zh-CN-YunjianNeural`） | 按句合成人声，设置读音、语气和停顿 |
+
+卷中书法取自唐冯承素摹《兰亭序》神龙本的影像。程序按推演的笔顺逐步显示原图墨迹，Three.js 实时绘制毛笔和卷面。配乐由本地脚本合成。在线观卷和离线播放都使用已备好的素材，无需 API 密钥。
 
 ## 渲染设置
 
