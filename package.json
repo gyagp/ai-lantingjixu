@@ -1,0 +1,15 @@
+{
+  "name": "lanting-dance",
+  "private": true,
+  "scripts": {
+    "build": "python build.py",
+    "test": "npm run test:motion && python tools/test_stage.py",
+    "test:motion": "esbuild tools/test_motion.js --bundle --platform=node --outfile=work/test_motion.cjs && node work/test_motion.cjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

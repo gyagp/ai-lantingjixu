@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>兰亭集序 · 神龙本</title>
+<link rel="stylesheet" href="./src/stage.css">
+</head>
+<body>
+<main id="stage">
+<header>
+<div class="brand">
+<img src="./assets/title.png" alt="兰亭集序">
+<span class="seal">神龍</span>
+<div class="credit"><span>东晋　王羲之</span><span>唐　冯承素摹</span></div>
+</div>
+<nav aria-label="镜头">
+<button id="study" aria-pressed="false" title="单字循环书写 · D"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5M9 9h6m-3 0v7m-4-4h8"/></svg>品字</button>
+<button id="follow" aria-pressed="false" title="跟随笔锋 · F"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="3.3"/></svg>随行</button>
+<button id="fit" aria-pressed="true" title="回到全卷 · 0"><svg viewBox="0 0 24 24"><path d="M6 5h12v14H6zM4 3h2v18H4zM18 3h2v18h-2zM10 8v5m4-5v8"/></svg>全卷</button>
+<button id="original" aria-pressed="false" title="查看完整神龙本，保留播放位置"><svg viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg><span>赏帖</span></button>
+<i></i>
+<button id="settings" aria-label="渲染设置" title="渲染设置" aria-expanded="false" aria-controls="enginePanel"><svg viewBox="0 0 24 24"><path d="M9.5 3l.6-1h3.8l.6 2 2.3 1.4 2.2-.2 2 3.4-1.4 1.8v3.2l1.4 1.8-2 3.4-2.2-.2-2.3 1.4-.6 2h-3.8l-.6-2-2.3-1.4-2.2.2-2-3.4 1.4-1.8v-3.2L3 8.6l2-3.4 2.2.2L9.5 4Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
+<button id="info" aria-label="作品与操作说明" title="作品与操作说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.4"/></svg></button>
+<button id="expand" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg></button>
+</nav>
+<div id="enginePanel" hidden>
+<div>渲染设置</div>
+<div id="engines"><button data-engine="webgpu">WebGPU</button><button data-engine="webgl">WebGL</button></div>
+<output id="engineStatus"></output>
+<label class="fps-switch" for="showFps">显示帧率 <input id="showFps" type="checkbox" role="switch"></label>
+</div>
+</header>
+<section id="space">
+<canvas id="world" aria-label="神龙本原卷与沿墨迹书写的毛笔"></canvas>
+<output id="fps" hidden aria-live="off"></output>
+<div id="loading">展　卷</div>
+<div id="guide">滚轮缩放　·　拖动平移　·　右键旋转</div>
+<button id="back" hidden>返回书写</button>
+<div id="studyTools" hidden><button id="same"></button><button id="leave">返回长卷</button></div>
+</section>
+<section id="dock">
+<div class="meta">
+<div class="place"><span id="column">第 一 行</span><span id="counter">0 / 324</span></div>
+<div id="verse"><div id="pinyin"></div><div id="line"></div></div>
+<div class="view">
+<button id="out" aria-label="拉远" title="拉远"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="zoom" aria-label="重置视角" title="重置视角">1.0×</button>
+<button id="in" aria-label="拉近" title="拉近"><svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></button>
+<button id="rotate" aria-label="旋转视角" aria-pressed="false" title="切换为拖动旋转"><svg viewBox="0 0 24 24"><path d="M6 6a8 8 0 1 1-1.7 9M2 6h5V1"/></svg></button>
+</div>
+</div>
+<div class="transport">
+<button id="prev" title="上一句" aria-label="上一句"><svg viewBox="0 0 24 24"><path d="M6 5v14m12-13L9 12l9 6z"/></svg></button>
+<button id="play" title="播放" aria-label="播放" disabled><svg viewBox="0 0 24 24"><path id="toggle" d="M7 4L20 12L7 20Z"/></svg></button>
+<button id="next" title="下一句" aria-label="下一句"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 6l9 6-9 6z"/></svg></button>
+<time id="clock">00:00</time>
+<div id="track"><div id="bar"><i></i></div><output id="tick" hidden></output>
+<input type="range" id="seek" min="0" value="0" step=".001" aria-label="播放进度"></div>
+<time id="total"></time>
+<div id="tempoBox">
+<button id="speed" title="调整笔速" aria-label="调整笔速" aria-controls="tempo" aria-expanded="false"><span>笔速</span><strong id="speedText">1.0×</strong><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+<div id="tempo" hidden>
+<div><label id="rateLabel" for="rate">笔速与字间停顿</label><output id="rateOutput" for="rate"></output></div>
+<input id="rate" type="range" min=".25" max="1.5" step=".05" value="1" aria-label="笔速与字间停顿">
+<small>慢放时韵母略延长，快放时缩短停顿。</small><div class="rates"><button data-rate=".25">慢观</button><button data-rate=".5">半速</button><button data-rate="1">原速</button><button data-rate="1.5">快览</button></div>
+</div></div>
+<button id="sound" aria-label="静音" title="静音"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+</div>
+</section>
+</main>
+<dialog id="about">
+<button id="close" aria-label="关闭说明"><svg viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<h1>兰亭集序 <small>神龙本</small></h1>
+<p>东晋永和九年，王羲之与友人雅集于会稽山阴。今传“神龙本”为唐代冯承素摹本，因卷首“神龙”半印而得名。原迹已佚。</p>
+<p>毛笔沿摹本实存的笔迹显墨，保留旁补、涂改与鉴藏印。运笔路径和笔顺依据图像推演。云健男声按通行本朗诵，简体释文与卷中异体字、增删处有差别。</p>
+<details id="pronunciation" open><summary>生僻字读音</summary><div id="rare"></div></details>
+<details id="fullText"><summary>全文 · 三十六句</summary><div id="textReading"></div></details>
+<h2>观卷</h2>
+<p>点击“品字”或按 D，暂停朗诵，循环看当前一字。左右键或点击释文换字，“下一处”可对看同字的不同写法。按 Esc 返回长卷。</p>
+<p>滚轮或双指缩放，拖动平移。按住右键拖动可转动卷面，触屏可双指旋转或点击旋转图标。双击字迹可定位并放大，点击释文中的字可跳读。</p>
+<p>空格播放或暂停，左右键逐字跳转，Shift 加左右键切换句子。F 跟随，0 回全卷。点击“笔速”可在 0.25 至 1.5 倍之间调节，或按 [ 和 ] 微调。慢放时稍延韵母，句末多留一点余韵。快放时只缩短停顿。字音紧连时会限制加速幅度。</p>
+<footer><a href="https://www.dpm.org.cn/collection/handwriting/228279.html" target="_blank" rel="noopener">故宫博物院藏品说明 ↗</a><a href="https://commons.wikimedia.org/wiki/File:LantingXu.jpg" target="_blank" rel="noopener">摹本影像来源 ↗</a></footer>
+</dialog>
+<audio id="voice" src="./assets/voice.mp3" preload="none"></audio>
+<audio id="music" src="./assets/music.mp3" preload="none"></audio>
+<script defer src="./assets/stage.js"></script>
+</body></html>
